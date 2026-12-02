@@ -54,3 +54,6 @@ AGENTS.md
 .anthropic/
 *.claude
 .cursor/
+
+# IDE
+.idea/
