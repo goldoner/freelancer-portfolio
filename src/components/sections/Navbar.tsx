@@ -1,5 +1,5 @@
 "use client";
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useSpring, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { Mail, Sun, Moon, Globe } from "lucide-react";
 import { useTheme } from "@/components/ui/theme-provider";
@@ -8,12 +8,13 @@ import type { Lang } from "@/lib/i18n";
 
 const navHrefs = [
   { key: "about" as const, href: "#about" },
-  { key: "services" as const, href: "#services" },
   { key: "stack" as const, href: "#stack" },
   { key: "experience" as const, href: "#experience" },
-  { key: "rates" as const, href: "#rates" },
   { key: "contact" as const, href: "#contact" },
 ];
+
+// Section ids watched for the active-link highlight; "top" (the hero) clears it.
+const observedIds = ["top", ...navHrefs.map((l) => l.key)];
 
 function HintBubble({ align, theme, t }: { align: "center" | "right"; theme: "light" | "dark"; t: { hintLight: string; hintDark: string } }) {
   return (
@@ -90,8 +91,10 @@ function LangDropdown({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => voi
 }
 
 export default function Navbar() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("top");
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggle } = useTheme();
   const [showHint, setShowHint] = useState(false);
@@ -100,6 +103,22 @@ export default function Navbar() {
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 40);
   });
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    observedIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const show = setTimeout(() => setShowHint(true), 1400);
@@ -128,21 +147,39 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
+      <motion.div
+        style={{ scaleX: progress }}
+        className="absolute top-0 left-0 right-0 h-0.5 origin-left bg-linear-to-r from-purple-500 to-blue-500"
+      />
       <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         <a href="#" className="text-gray-900 dark:text-white font-bold text-lg tracking-tight">
           AG<span className="text-purple-500">.</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-6">
-          {navHrefs.map((link) => (
-            <a
-              key={link.key}
-              href={link.href}
-              className="text-sm text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-white transition-colors duration-200"
-            >
-              {t.nav[link.key]}
-            </a>
-          ))}
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex items-center gap-1">
+            {navHrefs.map((link) => (
+              <a
+                key={link.key}
+                href={link.href}
+                aria-current={active === link.key ? "true" : undefined}
+                className={`relative px-3 py-1.5 text-sm transition-colors duration-200 ${
+                  active === link.key
+                    ? "text-purple-700 dark:text-purple-300"
+                    : "text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-white"
+                }`}
+              >
+                {active === link.key && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-full bg-purple-500/10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative">{t.nav[link.key]}</span>
+              </a>
+            ))}
+          </div>
           <LangDropdown lang={lang} setLang={setLang} />
           <div className="relative">
             <button
@@ -161,7 +198,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold px-4 py-1.5 transition-all duration-200"
           >
             <Mail size={14} />
-            {t.nav.hire}
+            {t.nav.cta}
           </a>
         </div>
 
@@ -204,7 +241,11 @@ export default function Navbar() {
               key={link.key}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-white py-1 transition-colors"
+              className={`block py-1 transition-colors ${
+                active === link.key
+                  ? "text-purple-700 dark:text-purple-300"
+                  : "text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-white"
+              }`}
             >
               {t.nav[link.key]}
             </a>
@@ -213,7 +254,7 @@ export default function Navbar() {
             href="mailto:goldoner@gmail.com"
             className="block text-center rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold px-4 py-2 transition-all"
           >
-            {t.nav.hire}
+            {t.nav.cta}
           </a>
         </motion.div>
       )}

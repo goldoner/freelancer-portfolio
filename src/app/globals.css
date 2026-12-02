@@ -44,3 +44,13 @@ body {
     transform: translate(-50%, -40%) scale(1);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ping {
+    animation: none;
+  }
+}

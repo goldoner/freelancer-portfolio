@@ -1,6 +1,6 @@
-# Aleksandr Grek — Freelancer Portfolio
+# Aleksandr Grek — Portfolio
 
-Personal landing page for **Aleksandr Grek**, Senior Full-Stack Software Engineer based in Vienna, Austria.
+Personal landing page for **Aleksandr Grek**, Senior Software Engineer (Java / Spring Boot, backend & full-stack) based in Vienna, Austria.
 
 🌐 **Live:** [aleksandr-grek.netlify.app](https://aleksandr-grek.netlify.app)
 
@@ -8,7 +8,7 @@ Personal landing page for **Aleksandr Grek**, Senior Full-Stack Software Enginee
 
 ## About
 
-A dark-themed, animated freelancer portfolio built with **Next.js 16**, **Framer Motion**, and **Tailwind CSS v4**. Features smooth scroll sections, interactive spotlight effects, a typewriter hero with profile photo, and cross-browser compatible rendering — all statically generated with no external runtime dependencies.
+A dark-themed, animated personal portfolio built with **Next.js 16**, **Framer Motion**, and **Tailwind CSS v4**. Features smooth scroll sections, interactive spotlight effects, a typewriter hero with profile photo, and cross-browser compatible rendering — all statically generated with no external runtime dependencies.
 
 ## Tech Stack
 
@@ -23,13 +23,12 @@ A dark-themed, animated freelancer portfolio built with **Next.js 16**, **Framer
 
 ## Sections
 
-- **Hero** — Profile photo, animated typewriter ("Senior Full Stack Engineer."), availability badge, CTA links
-- **About** — Story, background, USP cards
-- **Services** — 10 service offerings with interactive hover spotlight
-- **Stack** — Tech categorised by domain
-- **Experience** — Timeline: Porsche Informatik · GridData · Fiverr + Education & Certifications
-- **Rates** — "Let's talk" engagement card with platform links
-- **Contact** — Email, GitHub, LinkedIn, location
+- **Navbar** — Scroll progress bar, active-section highlight, EN/DE switch, theme toggle
+- **Hero** — Profile photo, animated typewriter ("Senior Software Engineer."), availability badge, CTA links
+- **About** — Count-up stats, story, "what I bring to a team" cards
+- **Skills** — Structured skills table by domain, core skills highlighted
+- **Experience** — Scroll-drawn timeline: Wüstenrot · Porsche Informatik · GridData · Fiverr + Education, Training & Conferences
+- **Contact** — Email, GitHub, LinkedIn, Telegram, location
 
 ## Getting Started
 
@@ -54,7 +53,7 @@ npm start
 ```
 src/
 ├── app/
-│   ├── globals.css       # Tailwind + spotlight keyframe + overflow fix
+│   ├── globals.css       # Tailwind + spotlight keyframe + reduced-motion rules
 │   ├── layout.tsx        # Metadata, SEO, fonts
 │   └── page.tsx          # Section composition
 ├── components/
@@ -62,16 +61,21 @@ src/
 │   │   ├── Navbar.tsx
 │   │   ├── Hero.tsx
 │   │   ├── About.tsx
-│   │   ├── Services.tsx
 │   │   ├── Stack.tsx
 │   │   ├── Experience.tsx
-│   │   ├── Rates.tsx
 │   │   └── Contact.tsx
 │   └── ui/
+│       ├── animated-background.tsx
+│       ├── count-up.tsx
+│       ├── language-provider.tsx
+│       ├── motion-provider.tsx
+│       ├── rich-text.tsx
+│       ├── social-icons.tsx
 │       ├── spotlight.tsx
-│       ├── typewriter-effect.tsx
-│       └── social-icons.tsx
+│       ├── theme-provider.tsx
+│       └── typewriter-effect.tsx
 └── lib/
+    ├── i18n.ts
     └── utils.ts
 ```
 

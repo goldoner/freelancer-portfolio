@@ -2,8 +2,17 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { MapPin, Briefcase, GraduationCap, Languages } from "lucide-react";
+import { MapPin, Layers, GraduationCap, Languages } from "lucide-react";
 import { useLanguage } from "@/components/ui/language-provider";
+import { RichText } from "@/components/ui/rich-text";
+import { CountUp } from "@/components/ui/count-up";
+
+const statsMeta = [
+  { to: 7, suffix: "+" },
+  { to: 12 },
+  { to: 3 },
+  { from: 8, to: 25, prefix: "Java " },
+];
 
 export default function About() {
   const ref = useRef(null);
@@ -13,24 +22,24 @@ export default function About() {
 
   const highlights = [
     {
-      icon: <Briefcase size={20} className="text-purple-600 dark:text-purple-400" />,
-      label: a.highlightExperience,
-      value: "6+ years",
+      icon: <Layers size={20} className="text-purple-600 dark:text-purple-400" />,
+      label: a.highlightFocus,
+      value: a.focusValue,
     },
     {
       icon: <MapPin size={20} className="text-purple-600 dark:text-purple-400" />,
       label: a.highlightLocation,
-      value: "Vienna, Austria",
+      value: t.contact.locationValue,
     },
     {
       icon: <GraduationCap size={20} className="text-purple-600 dark:text-purple-400" />,
       label: a.highlightDegree,
-      value: "BSc Computer Science",
+      value: t.experience.degree,
     },
     {
       icon: <Languages size={20} className="text-purple-600 dark:text-purple-400" />,
       label: a.highlightLanguages,
-      value: "DE · EN · RU",
+      value: "DE C1 · EN C1 · RU",
     },
   ];
 
@@ -47,6 +56,24 @@ export default function About() {
           <h2 className="mt-2 text-4xl font-bold text-gray-900 dark:text-white">{a.title}</h2>
         </motion.div>
 
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+          {statsMeta.map((stat, i) => (
+            <motion.div
+              key={a.stats[i].label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
+              className="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 text-center hover:border-purple-500/40 transition-colors duration-300"
+            >
+              <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-purple-500/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <p className="text-3xl md:text-4xl font-bold bg-linear-to-br from-purple-600 to-blue-500 dark:from-purple-400 dark:to-blue-400 bg-clip-text text-transparent">
+                <CountUp {...stat} />
+              </p>
+              <p className="mt-2 text-xs md:text-sm text-gray-500 dark:text-zinc-500">{a.stats[i].label}</p>
+            </motion.div>
+          ))}
+        </div>
+
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -54,24 +81,11 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="space-y-5 text-gray-600 dark:text-zinc-400 leading-relaxed"
           >
-            <p>
-              {a.p1a}
-              <span className="text-gray-900 dark:text-white">University of Salzburg</span>
-              {a.p1b}
-            </p>
-            <p>
-              {a.p2a}
-              <span className="text-gray-900 dark:text-white">GridData</span>
-              {a.p2b}
-              <span className="text-gray-900 dark:text-white">Porsche Informatik</span>
-              {a.p2c}
-            </p>
-            <p>{a.p3}</p>
-            <p>
-              {a.p4a}
-              <span className="text-gray-900 dark:text-white">Aleksandr Grek e.U.</span>
-              {a.p4b}
-            </p>
+            {a.paragraphs.map((p) => (
+              <p key={p}>
+                <RichText text={p} className="font-normal" />
+              </p>
+            ))}
 
             <div className="grid grid-cols-2 gap-4 pt-4">
               {highlights.map((h) => (
@@ -102,6 +116,7 @@ export default function About() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
+                whileHover={{ x: 4 }}
                 className="rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 hover:border-purple-500/40 transition-colors duration-300"
               >
                 <div className="flex items-center gap-2 mb-2">

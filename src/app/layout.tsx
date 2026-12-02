@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { LanguageProvider } from "@/components/ui/language-provider";
+import { MotionProvider } from "@/components/ui/motion-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,19 +19,19 @@ const BASE_URL = "https://aleksandr-grek.netlify.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: "Aleksandr Grek — Senior Backend & Full-Stack Engineer",
+  title: "Aleksandr Grek — Senior Software Engineer · Java / Spring Boot",
   description:
-    "Freelance Senior Software Engineer based in Vienna, Austria. 6+ years in Java, Spring Boot, microservices, and Kubernetes. Former Porsche Informatik. Available for DACH and international projects.",
+    "Senior Software Engineer in Vienna, Austria with 7 years in Java and Spring Boot. Microservices, Kafka-based event-driven architecture and OpenShift. Acting technical lead at Wüstenrot, formerly Porsche Informatik.",
   keywords: [
-    "freelance backend engineer Vienna",
-    "Java Spring Boot freelancer Austria",
-    "microservices architect DACH",
     "senior software engineer Vienna",
-    "Kubernetes developer freelance",
+    "Java Spring Boot engineer Austria",
+    "tech lead Java Vienna",
+    "microservices architect Austria",
+    "Apache Kafka event-driven architecture",
+    "OpenShift Kubernetes engineer",
+    "backend engineer Vienna",
     "full-stack engineer Austria",
-    "Porsche Informatik engineer",
-    "Spring Boot consultant",
-    "freelance Java developer",
+    "Angular Java developer",
     "Aleksandr Grek",
   ],
   authors: [{ name: "Aleksandr Grek", url: BASE_URL }],
@@ -39,9 +40,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Aleksandr Grek — Senior Backend & Full-Stack Engineer",
+    title: "Aleksandr Grek — Senior Software Engineer · Java / Spring Boot",
     description:
-      "Freelance Senior Software Engineer. Java · Spring Boot · Kubernetes · TypeScript. Vienna, Austria.",
+      "Senior Software Engineer · Java · Spring Boot · Kafka · OpenShift. Acting technical lead. Vienna, Austria.",
     type: "website",
     url: BASE_URL,
     siteName: "Aleksandr Grek",
@@ -57,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Aleksandr Grek — Senior Backend & Full-Stack Engineer",
+    title: "Aleksandr Grek — Senior Software Engineer · Java / Spring Boot",
     description:
-      "Freelance Senior Software Engineer. Java · Spring Boot · Kubernetes · TypeScript. Vienna, Austria.",
+      "Senior Software Engineer · Java · Spring Boot · Kafka · OpenShift. Acting technical lead. Vienna, Austria.",
     images: ["/Personal Icon.png"],
   },
   robots: {
@@ -76,9 +77,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Aleksandr Grek",
-  jobTitle: "Senior Backend & Full-Stack Software Engineer",
+  jobTitle: "Senior Software Engineer",
   description:
-    "Freelance Senior Software Engineer based in Vienna, Austria. 6+ years in Java, Spring Boot, microservices, and Kubernetes. Former Porsche Informatik.",
+    "Senior Software Engineer in Vienna, Austria with 7 years in Java and Spring Boot. Microservices, Kafka-based event-driven architecture and OpenShift. Acting technical lead at Wüstenrot, formerly Porsche Informatik.",
   url: BASE_URL,
   email: "goldoner@gmail.com",
   sameAs: [
@@ -95,24 +96,30 @@ const jsonLd = {
     "Java",
     "Spring Boot",
     "Microservices",
-    "Kubernetes",
-    "OpenShift",
+    "Event-Driven Architecture",
     "Apache Kafka",
+    "RabbitMQ",
+    "OpenShift",
+    "Kubernetes",
+    "Angular",
     "TypeScript",
-    "Next.js",
     "Domain-Driven Design",
-    "CI/CD",
     "PostgreSQL",
+    "CI/CD",
   ],
   knowsLanguage: ["en", "de", "ru"],
   worksFor: {
     "@type": "Organization",
-    name: "Aleksandr Grek e.U.",
+    name: "Wüstenrot",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Vienna",
       addressCountry: "AT",
     },
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Salzburg",
   },
 };
 
@@ -136,7 +143,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-white dark:bg-black">
         <LanguageProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <MotionProvider>{children}</MotionProvider>
+          </ThemeProvider>
         </LanguageProvider>
       </body>
     </html>

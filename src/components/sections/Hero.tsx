@@ -9,17 +9,17 @@ const TypewriterEffectSmooth = dynamic(
   {
     ssr: false,
     loading: () => (
-      <span className="text-gray-900 dark:text-white font-bold">Full Stack Engineer.</span>
+      <span className="text-gray-900 dark:text-white font-bold">Software Engineer.</span>
     ),
   }
 );
 import { Mail, ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TelegramIcon } from "@/components/ui/social-icons";
 import { useLanguage } from "@/components/ui/language-provider";
+import { RichText } from "@/components/ui/rich-text";
 
 const roles = [
-  { text: "Full" },
-  { text: "Stack" },
+  { text: "Software" },
   { text: "Engineer.", className: "text-purple-500" },
 ];
 
@@ -27,7 +27,7 @@ export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center bg-white dark:bg-black overflow-hidden">
+    <section id="top" className="relative min-h-screen pt-24 pb-12 flex flex-col items-center justify-center bg-white dark:bg-black overflow-hidden">
 
       <AnimatedBackground variant={0} />
 
@@ -87,10 +87,8 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-gray-600 dark:text-zinc-400 text-lg md:text-xl max-w-2xl leading-relaxed mb-10"
         >
-          {t.hero.descPart1}
-          <span className="text-gray-900 dark:text-white font-medium">Porsche Informatik</span>
-          {t.hero.descPart2}
-          <span className="text-purple-600 dark:text-purple-400 whitespace-nowrap">Java · Spring Boot · TypeScript</span>.
+          <RichText text={t.hero.desc} />{" "}
+          <span className="text-purple-600 dark:text-purple-400 whitespace-nowrap">{t.hero.focus}</span>.
         </motion.p>
 
         <motion.div
@@ -104,7 +102,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold px-6 py-3 transition-all duration-200 hover:shadow-lg hover:shadow-purple-500/25"
           >
             <Mail size={18} />
-            {t.hero.hire}
+            {t.hero.cta}
           </a>
           <a
             href="https://github.com/goldoner"

@@ -41,7 +41,7 @@ export default function Contact() {
     {
       icon: <MapPin size={20} />,
       label: c.locationLabel,
-      value: "1100 Vienna, Austria",
+      value: c.locationValue,
       href: "https://maps.google.com/?q=Vienna+Austria",
     },
   ];
